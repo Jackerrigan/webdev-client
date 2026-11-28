@@ -1,6 +1,7 @@
 import Environment from "./Environment";
 import PathParameters from "./PathParameters";
 import QueryParameters from "./QueryParameters";
+import WorkingWithRemoteArrays from "./WorkingWithRemoteArrays";
 import WorkingWithRemoteObjects from "./WorkingWithRemoteObjects";
 
 export default function Lab5() {
@@ -15,6 +16,7 @@ export default function Lab5() {
       <PathParameters />
       <QueryParameters />
       <WorkingWithRemoteObjects />
+      <WorkingWithRemoteArrays />
     </div>
   );
 }
