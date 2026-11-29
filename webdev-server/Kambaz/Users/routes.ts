@@ -24,9 +24,9 @@ export default function UserRoutes(app: any, db: any) {
   };
   const updateUser = (req, res) => {
     const userId = req.params.userId;
-    const userUpdates = req.body;
-    dao.updateUser(userId, userUpdates);
-    currentUser = dao.findUserById(userId);
+    dao.updateUser(userId, req.body);
+    const currentUser = dao.findUserById(userId);
+    req.session["currentUser"] = currentUser;
     res.json(currentUser);
   };
   const profile = (req, res) => {

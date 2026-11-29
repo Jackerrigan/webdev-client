@@ -1,4 +1,3 @@
-import "@/app/labs/lab2/tailwind/utilities.css";
 import { ReactNode } from "react";
 import { AccountProvider } from "./account/AccountContext";
 import Session from "./account/Session";

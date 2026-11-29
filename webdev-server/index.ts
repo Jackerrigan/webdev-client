@@ -1,10 +1,10 @@
 import cors from "cors";
 import "dotenv/config";
 import express from "express";
-import session from "express-session";
+import session, { SessionOptions } from "express-session";
 import Hello from "./Hello";
-import db from "./Kambaz/Database";
 import CourseRoutes from "./Kambaz/Courses/routes";
+import db from "./Kambaz/Database";
 import UserRoutes from "./Kambaz/Users/routes";
 import Lab5 from "./Lab5";
 const app = express();
@@ -14,7 +14,7 @@ app.use(
     origin: process.env.CLIENT_URL || "http://localhost:3000",
   }),
 );
-const sessionOptions = {
+const sessionOptions: SessionOptions = {
   secret: process.env.SESSION_SECRET || "kambaz",
   resave: false,
   saveUninitialized: false,
