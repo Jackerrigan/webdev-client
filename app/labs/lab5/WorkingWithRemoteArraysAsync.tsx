@@ -5,7 +5,12 @@ import { FaPencilAlt, FaPlusCircle, FaTrash } from "react-icons/fa";
 import { TiDelete } from "react-icons/ti";
 import * as client from "./client";
 
-type Todo = { id: number; title: string; completed: boolean };
+type Todo = {
+  id: number;
+  title: string;
+  completed: boolean;
+  editing?: boolean;
+};
 
 export default function WorkingWithRemoteArraysAsync() {
   const [todos, setTodos] = useState<Todo[]>([]);
@@ -25,12 +30,12 @@ export default function WorkingWithRemoteArraysAsync() {
     });
     setTodos([...todos, newTodo]);
   };
-  const editTodo = (todo) => {
+  const editTodo = (todo: Todo) => {
     setTodos(
       todos.map((t) => (t.id === todo.id ? { ...todo, editing: true } : t)),
     );
   };
-  const updateTodo = async (todo) => {
+  const updateTodo = async (todo: Todo) => {
     await client.updateTodo(todo);
     setTodos(todos.map((t) => (t.id === todo.id ? todo : t)));
   };
