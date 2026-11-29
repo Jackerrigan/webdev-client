@@ -1,8 +1,11 @@
 import Environment from "./Environment";
+import HttpClient from "./HttpClient";
 import PathParameters from "./PathParameters";
 import QueryParameters from "./QueryParameters";
 import WorkingWithRemoteArrays from "./WorkingWithRemoteArrays";
+import WorkingWithRemoteArraysAsync from "./WorkingWithRemoteArraysAsync";
 import WorkingWithRemoteObjects from "./WorkingWithRemoteObjects";
+import WorkingWithRemoteObjectsAsync from "./WorkingWithRemoteObjectsAsync";
 
 export default function Lab5() {
   const HTTP_SERVER = process.env.NEXT_PUBLIC_HTTP_SERVER;
@@ -17,6 +20,9 @@ export default function Lab5() {
       <QueryParameters />
       <WorkingWithRemoteObjects />
       <WorkingWithRemoteArrays />
+      <HttpClient />
+      <WorkingWithRemoteObjectsAsync />
+      <WorkingWithRemoteArraysAsync />
     </div>
   );
 }
