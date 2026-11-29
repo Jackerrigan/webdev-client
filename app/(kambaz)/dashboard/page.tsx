@@ -2,21 +2,8 @@
 
 import { useEffect, useState } from "react";
 import * as coursesClient from "../courses/client";
+import { type Course, emptyCourse } from "../store/coursesStore";
 import CourseCard from "./CourseCard";
-
-type Course = {
-  _id: string;
-  name: string;
-  description: string;
-  image: string;
-};
-
-const emptyCourse: Course = {
-  _id: "0",
-  name: "New Course",
-  description: "New Description",
-  image: "/images/reactjs.jpg",
-};
 
 export default function Dashboard() {
   const [courses, setCourses] = useState<Course[]>([]);

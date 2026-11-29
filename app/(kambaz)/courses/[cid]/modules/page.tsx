@@ -2,22 +2,20 @@
 import * as client from "../../client";
 
 import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
-import { useModulesStore } from "../../../store/modulesStore";
+import { useEffect } from "react";
+import { CourseModule, useModulesStore } from "../../../store/modulesStore";
 import Lesson from "./Lesson";
 import Module from "./Module";
 import ModulesControls from "./ModulesControls";
 
 export default function Modules() {
   const { cid } = useParams();
-  const [moduleName] = useState("");
   const setModules = useModulesStore((state) => state.setModules);
-  const addModule = useModulesStore((state) => state.addModule);
   const deleteModule = useModulesStore((state) => state.deleteModule);
   const { modules: allModules, editModule } = useModulesStore();
-  const modules = allModules.filter((module) => module.course === cid);
+  const modules = allModules.filter((module) => module.course === String(cid));
   const updateModule = useModulesStore((state) => state.updateModule);
-  const onUpdateModule = async (module) => {
+  const onUpdateModule = async (module: CourseModule) => {
     const saved = await client.updateModule(module);
     updateModule(saved);
   };
@@ -25,18 +23,12 @@ export default function Modules() {
     await client.deleteModule(moduleId);
     deleteModule(moduleId);
   };
-  const onAddModule = async () => {
-    const created = await client.createModuleForCourse(courseId, {
-      name: moduleName,
-    });
-    addModule(created);
-  };
   useEffect(() => {
     const load = async () => {
-      setModules(await client.findModulesForCourse(courseId));
+      setModules(await client.findModulesForCourse(String(cid)));
     };
     load();
-  }, [courseId]);
+  }, [cid, setModules]);
 
   return (
     <div>
@@ -46,7 +38,7 @@ export default function Modules() {
           <Module
             key={module._id}
             module={module}
-            deleteModule={deleteModule}
+            deleteModule={onRemoveModule}
             editModule={editModule}
             updateModule={updateModule}
           >

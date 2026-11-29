@@ -23,6 +23,7 @@ type CoursesStore = {
   addCourse: (course: Course) => void;
   deleteCourse: (courseId: string) => void;
   updateCourse: (course: Course) => void;
+  setCourses: (courses: Course[]) => void;
 };
 
 export const useCoursesStore = create<CoursesStore>((set) => ({
