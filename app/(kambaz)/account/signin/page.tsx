@@ -3,26 +3,24 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import * as db from "../../database";
 import { useAccountContext } from "../AccountContext";
+import * as client from "../client";
 
 export default function Signin() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-  const { setCurrentUser } = useAccountContext();
   const router = useRouter();
-
-  const signin = () => {
-    const user = db.users.find(
-      (u) => u.username === username && u.password === password,
-    );
-    if (!user) {
+  const { setCurrentUser } = useAccountContext();
+  const signin = async () => {
+    try {
+      const user = await client.signin({ username, password });
+      if (!user) return;
+      setCurrentUser(user);
+      router.push("/dashboard");
+    } catch {
       setError("Invalid username or password");
-      return;
     }
-    setCurrentUser(user);
-    router.push("/dashboard");
   };
 
   return (

@@ -1,4 +1,5 @@
 "use client";
+import * as client from "../client";
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -6,8 +7,14 @@ import { useAccountContext, type User } from "../AccountContext";
 
 export default function Profile() {
   const [profile, setProfile] = useState<User | null>(null);
-  const { currentUser, setCurrentUser } = useAccountContext();
+  const { currentUser } = useAccountContext();
   const router = useRouter();
+  const { setCurrentUser } = useAccountContext();
+  const updateProfile = async () => {
+    if (!profile) return;
+    const user = await client.updateUser(profile);
+    setCurrentUser(user);
+  };
 
   useEffect(() => {
     if (!currentUser) {
