@@ -1,4 +1,6 @@
+import CalculatorNextWebApiClient from "./Calculator";
 import Environment from "./Environment";
+import HelloRoute from "./HelloRoute";
 import HttpClient from "./HttpClient";
 import PathParameters from "./PathParameters";
 import QueryParameters from "./QueryParameters";
@@ -23,6 +25,8 @@ export default function Lab5() {
       <HttpClient />
       <WorkingWithRemoteObjectsAsync />
       <WorkingWithRemoteArraysAsync />
+      <HelloRoute />
+      <CalculatorNextWebApiClient />
     </div>
   );
 }

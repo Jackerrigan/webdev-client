@@ -1,6 +1,7 @@
 import "@/app/labs/lab2/tailwind/utilities.css";
 import { ReactNode } from "react";
 import { AccountProvider } from "./account/AccountContext";
+import Session from "./account/Session";
 import "./kambaz.css";
 import KambazNavigation from "./Navigation";
 
@@ -9,10 +10,12 @@ export default function KambazLayout({
 }: Readonly<{ children: ReactNode }>) {
   return (
     <AccountProvider>
-      <div id="wd-kambaz" className="font-sans">
-        <KambazNavigation />
-        <div className="wd-main-content-offset p-3">{children}</div>
-      </div>
+      <Session>
+        <div id="wd-kambaz" className="font-sans">
+          <KambazNavigation />
+          <div className="wd-main-content-offset p-3">{children}</div>
+        </div>
+      </Session>
     </AccountProvider>
   );
 }
