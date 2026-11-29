@@ -5,6 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useAccountContext } from "../../../../account/AccountContext";
 import { useAssignmentsStore } from "../../../../store/assignmentsStore";
+import * as client from "../../../client";
 
 export default function AssignmentEditor() {
   const { cid, aid } = useParams<{ cid: string; aid: string }>();
@@ -18,26 +19,58 @@ export default function AssignmentEditor() {
   );
   const addAssignment = useAssignmentsStore((s) => s.addAssignment);
   const updateAssignment = useAssignmentsStore((s) => s.updateAssignment);
+  const setAssignments = useAssignmentsStore((s) => s.setAssignments);
+  const [loaded, setLoaded] = useState(false);
 
-  const [form, setForm] = useState({
+  const [edits, setEdits] = useState<{
+    title?: string;
+    description?: string;
+    points?: number;
+    due?: string;
+    available?: string;
+    until?: string;
+  }>({});
+  const form = {
     title: existing?.title ?? "",
     description: existing?.description ?? "",
     points: existing?.points ?? 100,
     due: existing?.due ?? "",
     available: existing?.available ?? "",
     until: existing?.until ?? "",
-  });
+    ...edits,
+  };
+  const setForm = (next: typeof form) => setEdits(next);
   useEffect(() => {
     if (!isFaculty) router.replace(`/courses/${cid}/assignments`);
   }, [isFaculty, cid, router]);
 
+  useEffect(() => {
+    let cancelled = false;
+    const load = async () => {
+      try {
+        const data = await client.findAssignmentsForCourse(cid);
+        if (!cancelled) setAssignments(data);
+      } finally {
+        if (!cancelled) setLoaded(true);
+      }
+    };
+    load();
+    return () => {
+      cancelled = true;
+    };
+  }, [cid, setAssignments]);
+
   if (!isFaculty) return null;
-  if (!isNew && !existing) return <p>Assignment not found.</p>;
-  const onSave = () => {
+  if (!isNew && !existing) {
+    return loaded ? <p>Assignment not found.</p> : <p>Loading...</p>;
+  }
+  const onSave = async () => {
     if (isNew) {
-      addAssignment({ ...form, course: cid });
+      const created = await client.createAssignmentForCourse(cid, form);
+      addAssignment(created);
     } else if (existing) {
-      updateAssignment({ ...existing, ...form });
+      const saved = await client.updateAssignment({ ...existing, ...form });
+      updateAssignment(saved);
     }
     router.push(`/courses/${cid}/assignments`);
   };

@@ -4,17 +4,45 @@ import { useAccountContext } from "@/app/(kambaz)/account/AccountContext";
 import { useAssignmentsStore } from "@/app/(kambaz)/store/assignmentsStore";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { useEffect } from "react";
 import { FaPlus, FaSearch } from "react-icons/fa";
+import * as client from "../../client";
 import AssignmentItem from "./AssignmentItem";
 
 export default function Assignments() {
+  const setAssignments = useAssignmentsStore((state) => state.setAssignments);
+  const addAssignment = useAssignmentsStore((state) => state.addAssignment);
+  const updateAssignment = useAssignmentsStore(
+    (state) => state.updateAssignment,
+  );
+  const deleteAssignment = useAssignmentsStore(
+    (state) => state.deleteAssignment,
+  );
   const { cid } = useParams<{ cid: string }>();
   const { currentUser } = useAccountContext();
   const isFaculty = currentUser?.role === "FACULTY";
   const assignments = useAssignmentsStore((s) => s.assignments).filter(
     (a) => a.course === cid,
   );
-  const deleteAssignment = useAssignmentsStore((s) => s.deleteAssignment);
+  useEffect(() => {
+    const load = async () => {
+      setAssignments(await client.findAssignmentsForCourse(cid));
+    };
+    load();
+  }, [cid]);
+  const onAddAssignment = async () => {
+    const created = await client.createAssignmentForCourse(courseId, draft);
+    addAssignment(created);
+  };
+  const onUpdateAssignment = async (assignment) => {
+    const saved = await client.updateAssignment(assignment);
+    updateAssignment(saved);
+  };
+  const onDeleteAssignment = async (assignmentId: string) => {
+    await client.deleteAssignment(assignmentId);
+    deleteAssignment(assignmentId);
+  };
+
   return (
     <div id="wd-assignments">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -66,7 +94,7 @@ export default function Assignments() {
             title={assignment.title}
             details={`Multiple Modules | Not available until ${assignment.available} | Due ${assignment.due} | ${assignment.points} pts`}
             isFaculty={isFaculty}
-            onDelete={() => deleteAssignment(assignment._id)}
+            onDelete={() => onDeleteAssignment(assignment._id)}
           />
         ))}
       </ul>
