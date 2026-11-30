@@ -21,11 +21,27 @@ export default function Labs() {
         </li>
         <li>
           <Link href="/labs/lab4" id="wd-lab4-link">
-            Lab 4: placeholder
+            Lab 4: Client State
           </Link>
         </li>
         <li>
-          <Link href="/labs/lab5">Lab 5</Link>
+          <Link href="/labs/lab5">Lab 5: Express REST APIs</Link>
+        </li>
+        <li>
+          <Link
+            href="https://webdev-client-83ia.onrender.com/labs"
+            id="wd-render-link"
+          >
+            Render
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="https://github.com/Jackerrigan/webdev-server"
+            id="wd-server-link"
+          >
+            Server
+          </Link>
         </li>
       </ul>
     </div>
