@@ -3,9 +3,8 @@
 import { useParams, useRouter } from "next/navigation";
 import { ReactNode, useEffect, useState } from "react";
 import { FaAlignJustify } from "react-icons/fa6";
-import { useAccountContext } from "../../account/AccountContext";
 import { useCoursesStore } from "../../store/coursesStore";
-import { useEnrollmentsStore } from "../../store/enrollmentsStore";
+import { findMyCourses } from "../client";
 import Breadcrumb from "./Breadcrumb";
 import CourseNavigation from "./Navigation";
 
@@ -20,16 +19,18 @@ export default function CoursesLayout({
   const course = courses.find((c) => c._id === courseId);
   const [showCourseNav, setShowCourseNav] = useState(true);
   const router = useRouter();
-  const { currentUser } = useAccountContext();
-  const enrollments = useEnrollmentsStore((s) => s.enrollments);
-  const allowed =
-    !!currentUser &&
-    enrollments.some(
-      (e) => e.user === currentUser._id && e.course === courseId,
-    );
+  const [allowed, setAllowed] = useState<boolean | null>(null);
 
   useEffect(() => {
-    if (!allowed) router.replace("/dashboard");
+    findMyCourses()
+      .then((mine: { _id: string }[]) =>
+        setAllowed(mine.some((c) => c._id === courseId)),
+      )
+      .catch(() => setAllowed(false));
+  }, [courseId]);
+
+  useEffect(() => {
+    if (allowed === false) router.replace("/dashboard");
   }, [allowed, router]);
 
   if (!allowed) return null;
