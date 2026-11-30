@@ -29,9 +29,27 @@ const LINKS = [
     match: (p: string) => p.includes("/lab3"),
   },
   {
+    href: "/labs/lab4",
+    id: "wd-lab4-link",
+    label: "Lab 4",
+    match: (p: string) => p.includes("/lab4"),
+  },
+  {
+    href: "/labs/lab5",
+    id: "wd-lab5-link",
+    label: "Lab 5",
+    match: (p: string) => p.includes("/lab5"),
+  },
+  {
     href: "/account/signin",
     id: "wd-kambaz-link",
     label: "Kambaz",
+    match: () => false,
+  },
+  {
+    href: "https://webdev-client-83ia.onrender.com/labs",
+    id: "wd-render-link",
+    label: "Render",
     match: () => false,
   },
 ] as const;
