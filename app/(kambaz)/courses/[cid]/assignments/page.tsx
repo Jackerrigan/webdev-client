@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect } from "react";
 import { FaPlus, FaSearch } from "react-icons/fa";
+import { Assignment } from "../../../store/assignmentsStore";
 import * as client from "../../client";
 import AssignmentItem from "./AssignmentItem";
 
@@ -29,18 +30,19 @@ export default function Assignments() {
       setAssignments(await client.findAssignmentsForCourse(cid));
     };
     load();
-  }, [cid]);
-  const onAddAssignment = async () => {
-    const created = await client.createAssignmentForCourse(courseId, draft);
-    addAssignment(created);
-  };
-  const onUpdateAssignment = async (assignment) => {
-    const saved = await client.updateAssignment(assignment);
-    updateAssignment(saved);
-  };
+  }, [cid, setAssignments]);
+
   const onDeleteAssignment = async (assignmentId: string) => {
     await client.deleteAssignment(assignmentId);
     deleteAssignment(assignmentId);
+  };
+  const onAddAssignment = async (draft: Omit<Assignment, "_id">) => {
+    const created = await client.createAssignmentForCourse(cid, draft);
+    addAssignment(created);
+  };
+  const onUpdateAssignment = async (assignment: Assignment) => {
+    const saved = await client.updateAssignment(assignment);
+    updateAssignment(saved);
   };
 
   return (
