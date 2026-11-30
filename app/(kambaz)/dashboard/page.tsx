@@ -8,14 +8,32 @@ import CourseCard from "./CourseCard";
 export default function Dashboard() {
   const [courses, setCourses] = useState<Course[]>([]);
   const [course, setCourse] = useState<Course>(emptyCourse);
+  const [allCourses, setAllCourses] = useState<Course[]>([]);
+  const [showAll, setShowAll] = useState(false);
+  const myIds = new Set(courses.map((c) => c._id));
+  const shown = showAll ? allCourses : courses;
 
   async function loadCourses() {
     try {
-      const data = await coursesClient.findMyCourses();
-      setCourses(data);
+      const [mine, all] = await Promise.all([
+        coursesClient.findMyCourses(),
+        coursesClient.fetchAllCourses(),
+      ]);
+      setCourses(mine);
+      setAllCourses(all);
     } catch {
       setCourses([]);
+      setAllCourses([]);
     }
+  }
+
+  async function toggleEnroll(courseId: string, enrolled: boolean) {
+    if (enrolled) {
+      await coursesClient.unenrollFromCourse("current", courseId);
+    } else {
+      await coursesClient.enrollIntoCourse("current", courseId);
+    }
+    await loadCourses();
   }
 
   useEffect(() => {
@@ -80,16 +98,28 @@ export default function Dashboard() {
         id="wd-course-description"
       />
       <hr />
-      <h2 id="wd-dashboard-published">Published Courses ({courses.length})</h2>
+      <h2 id="wd-dashboard-published" className="flex items-center gap-3">
+        {showAll ? "All" : "My"} Courses ({shown.length})
+        <button
+          type="button"
+          id="wd-enrollments-toggle"
+          className="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white"
+          onClick={() => setShowAll(!showAll)}
+        >
+          {showAll ? "Show my courses" : "Show all courses"}
+        </button>
+      </h2>{" "}
       <hr />
       <div
         id="wd-dashboard-courses"
         className="grid grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4"
       >
-        {courses.map((c) => (
+        {shown.map((c) => (
           <CourseCard
             key={c._id}
             course={c}
+            enrolled={myIds.has(c._id)}
+            onToggleEnroll={() => toggleEnroll(c._id, myIds.has(c._id))}
             onEdit={() => setCourse(c)}
             onDelete={() => deleteCourse(c._id)}
           />
