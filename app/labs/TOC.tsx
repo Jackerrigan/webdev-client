@@ -47,7 +47,7 @@ const LINKS = [
     match: () => false,
   },
   {
-    href: "https://webdev-client-83ia.onrender.com/labs",
+    href: "https://webdev-server-2r0u.onrender.com",
     id: "wd-render-link",
     label: "Render",
     match: () => false,
