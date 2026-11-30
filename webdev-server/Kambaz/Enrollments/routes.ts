@@ -26,6 +26,6 @@ export default function enrollmentsRoute(app, db) {
     res.sendStatus(200);
   };
 
-  app.post("api/users/:uid/courses/:cid", enrollIntoCourse);
+  app.post("/api/users/:uid/courses/:cid", enrollIntoCourse);
   app.delete("/api/users/:uid/courses/:cid", unenrollFromCourse);
 }
