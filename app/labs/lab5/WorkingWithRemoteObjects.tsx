@@ -24,6 +24,7 @@ export default function WorkingWithRemoteObjects() {
 
   return (
     <div>
+      <h3>Working with Objects</h3>
       <h4>Retrieving Objects</h4>
       <a
         id="wd-retrieve-assignments"
@@ -39,6 +40,7 @@ export default function WorkingWithRemoteObjects() {
       >
         Get Title
       </a>
+      <h4>Updating Properties</h4>
       <a
         id="wd-update-assignment-title"
         href={`${ASSIGNMENT_API_URL}/title/${assignment.title}`}
