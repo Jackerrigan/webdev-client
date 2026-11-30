@@ -12,11 +12,14 @@ export default function WorkingWithRemoteArrays() {
 
   return (
     <div>
-      <h4>Remote Arrays</h4>
+      <h3>Remote Arrays</h3>
+      <h4>Retrieving Arrays</h4>
+
       <a id="wd-retrieve-todos" href={API}>
         Get Todos
       </a>
       <br />
+      <h4>Retrieving Arrays by ID</h4>
       <a id="wd-retrieve-todo-by-id" href={`${API}/${todo.id}`}>
         Get Todo by ID
       </a>
@@ -26,18 +29,22 @@ export default function WorkingWithRemoteArrays() {
         onChange={(e) => setTodo({ ...todo, id: e.target.value })}
       />
       <br />
+      <h4>Filtering Array Items</h4>
       <a id="wd-retrieve-completed-todos" href={`${API}?completed=true`}>
         Get Completed Todos
       </a>
       <br />
+      <h4>Creating new items in array</h4>
       <a id="wd-create-todo" href={`${API}/create`}>
         Create Todo
       </a>
       <br />
+      <h4>Removing from an array</h4>
       <a id="wd-remove-todo" href={`${API}/${todo.id}/delete`}>
         Remove Todo with ID = {todo.id}
       </a>
       <br />
+      <h4>Updating an item in an array</h4>
       <a
         href={`${API}/${todo.id}/title/${todo.title}`}
         id="wd-update-todo-title"

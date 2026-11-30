@@ -15,7 +15,8 @@ export default function WorkingWithRemoteObjectsAsync() {
   }, []);
   return (
     <div>
-      <h4>Async Objects</h4>
+      <h3>Working With Objects Asynchronously</h3>
+      <h4>Assignment</h4>
       <input
         className="wd-form-title"
         placeholder="Title"

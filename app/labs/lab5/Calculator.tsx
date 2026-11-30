@@ -30,7 +30,7 @@ export default function CalculatorNextWebApiClient() {
 
   return (
     <div id="wd-calculator-next-api">
-      <h4>Calculator (Next.js Route Handler)</h4>
+      <h4>Calculator (Next.js Web API)</h4>
       <input
         id="wd-calc-a"
         type="number"
