@@ -29,7 +29,7 @@ export default function Labs() {
         </li>
         <li>
           <Link
-            href="https://webdev-client-83ia.onrender.com/labs"
+            href="https://webdev-server-2r0u.onrender.com"
             id="wd-render-link"
           >
             Render
