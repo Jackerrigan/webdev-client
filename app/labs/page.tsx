@@ -28,6 +28,9 @@ export default function Labs() {
           <Link href="/labs/lab5">Lab 5: Express REST APIs</Link>
         </li>
         <li>
+          <Link href="/labs/lab6">Lab 6: MongoDB</Link>
+        </li>
+        <li>
           <Link
             href="https://webdev-server-2r0u.onrender.com"
             id="wd-render-link"

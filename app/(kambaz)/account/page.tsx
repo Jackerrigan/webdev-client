@@ -7,7 +7,6 @@ export default function AccountPage() {
   const { currentUser } = useAccountContext();
   if (!currentUser) {
     redirect("/account/signin");
-  } else {
-    redirect("/account/profile");
   }
+  redirect("/account/profile");
 }
