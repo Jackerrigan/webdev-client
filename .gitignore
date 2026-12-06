@@ -46,3 +46,5 @@ node_modules
 .env
 .env.development
 .idea
+# stale local copy of the server; the server lives in its own repo
+/webdev-server/
