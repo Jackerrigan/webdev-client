@@ -4,7 +4,7 @@ import { useParams, useRouter } from "next/navigation";
 import { ReactNode, useEffect, useState } from "react";
 import { FaAlignJustify } from "react-icons/fa6";
 import { useCoursesStore } from "../../store/coursesStore";
-import { findMyCourses } from "../client";
+import { fetchAllCourses, findMyCourses } from "../client";
 import Breadcrumb from "./Breadcrumb";
 import CourseNavigation from "./Navigation";
 
@@ -16,10 +16,22 @@ export default function CoursesLayout({
   const { cid } = useParams();
   const courseId = typeof cid === "string" ? cid : "";
   const courses = useCoursesStore((state) => state.courses);
+  const setCourses = useCoursesStore((state) => state.setCourses);
   const course = courses.find((c) => c._id === courseId);
   const [showCourseNav, setShowCourseNav] = useState(true);
   const router = useRouter();
   const [allowed, setAllowed] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const load = async () => {
+      try {
+        setCourses(await fetchAllCourses());
+      } catch {
+        /* keep the seeded courses if the server is down */
+      }
+    };
+    void load();
+  }, [setCourses]);
 
   useEffect(() => {
     findMyCourses()
