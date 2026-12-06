@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { AccountProvider } from "./account/AccountContext";
 import Session from "./account/Session";
+import "@/app/labs/lab2/tailwind/utilities.css";
 import "./kambaz.css";
 import KambazNavigation from "./Navigation";
 
