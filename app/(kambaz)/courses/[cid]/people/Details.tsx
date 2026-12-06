@@ -18,14 +18,12 @@ export default function PeopleDetails({
   const [name, setName] = useState("");
   const [editing, setEditing] = useState(false);
 
-  const fetchUser = async () => {
-    if (!uid) return;
-    const next = await client.findUserById(uid);
-    setUser(next ?? {});
-    setName(`${next?.firstName ?? ""} ${next?.lastName ?? ""}`.trim());
-  };
   useEffect(() => {
-    if (uid) void fetchUser();
+    if (!uid) return;
+    client.findUserById(uid).then((next) => {
+      setUser(next ?? {});
+      setName(`${next?.firstName ?? ""} ${next?.lastName ?? ""}`.trim());
+    });
   }, [uid]);
   if (!uid) return null;
 
@@ -41,11 +39,6 @@ export default function PeopleDetails({
     await client.updateUser(updatedUser);
     setUser(updatedUser);
     setEditing(false);
-    onClose();
-  };
-
-  const removeUser = async () => {
-    await client.deleteUser(uid);
     onClose();
   };
 

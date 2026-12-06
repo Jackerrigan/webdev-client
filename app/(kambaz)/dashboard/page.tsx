@@ -24,8 +24,12 @@ export default function Dashboard() {
   };
 
   useEffect(() => {
-    reload();
-  }, [currentUser]);
+    client
+      .fetchAllCourses()
+      .then(setCourses)
+      .then(() => client.findMyCourses())
+      .then((mine: { _id: string }[]) => setEnrolledIds(mine.map((c) => c._id)));
+  }, [currentUser, setCourses]);
 
   const onAddCourse = async () => {
     await client.createCourse(course);
