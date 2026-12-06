@@ -1,67 +1,45 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import * as coursesClient from "../courses/client";
+import { useAccountContext } from "../account/AccountContext";
+import * as client from "../courses/client";
 import {
-  type Course,
   emptyCourse,
   useCoursesStore,
+  type Course,
 } from "../store/coursesStore";
 import CourseCard from "./CourseCard";
 
 export default function Dashboard() {
-  const [courses, setCourses] = useState<Course[]>([]);
+  const courses = useCoursesStore((state) => state.courses);
+  const setCourses = useCoursesStore((state) => state.setCourses);
   const [course, setCourse] = useState<Course>(emptyCourse);
-  const [allCourses, setAllCourses] = useState<Course[]>([]);
-  const [showAll, setShowAll] = useState(false);
-  const myIds = new Set(courses.map((c) => c._id));
-  const shown = showAll ? allCourses : courses;
-  const addCourse = useCoursesStore((state) => state.addCourse);
-  const deleteCourse = useCoursesStore((state) => state.deleteCourse);
-  const updateCourse = useCoursesStore((state) => state.updateCourse);
+  const [enrolledIds, setEnrolledIds] = useState<string[]>([]);
+  const { currentUser } = useAccountContext();
 
-  async function loadCourses() {
-    try {
-      const [mine, all] = await Promise.all([
-        coursesClient.findMyCourses(),
-        coursesClient.fetchAllCourses(),
-      ]);
-      setCourses(mine);
-      setAllCourses(all);
-    } catch {
-      setCourses([]);
-      setAllCourses([]);
-    }
-  }
-
-  async function toggleEnroll(courseId: string, enrolled: boolean) {
-    if (enrolled) {
-      await coursesClient.unenrollFromCourse("current", courseId);
-    } else {
-      await coursesClient.enrollIntoCourse("current", courseId);
-    }
-    await loadCourses();
-  }
+  const reload = async () => {
+    setCourses(await client.fetchAllCourses());
+    const mine = await client.findMyCourses();
+    setEnrolledIds(mine.map((item) => item._id));
+  };
 
   useEffect(() => {
-    // The published list lives on Express, so the first paint requests it.
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- load replaces the empty list
-    void loadCourses();
-  }, []);
+    reload();
+  }, [currentUser]);
 
   const onAddCourse = async () => {
-    const newCourse = await client.createCourse(course);
-    addCourse(newCourse);
+    await client.createCourse(course);
+    await reload();
   };
 
   const onUpdateCourse = async () => {
-    const saved = await coursesClient.updateCourse(course);
-    updateCourse(saved);
+    await client.updateCourse(course);
+    await reload();
   };
 
   const onDeleteCourse = async (courseId: string) => {
-    await coursesClient.deleteCourse(courseId);
-    deleteCourse(courseId);
+    await client.deleteCourse(courseId);
+    await reload();
   };
 
   return (
@@ -74,7 +52,7 @@ export default function Dashboard() {
           type="button"
           className="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white"
           id="wd-add-new-course-click"
-          onClick={addCourse}
+          onClick={onAddCourse}
         >
           Add
         </button>
@@ -101,28 +79,18 @@ export default function Dashboard() {
         id="wd-course-description"
       />
       <hr />
-      <h2 id="wd-dashboard-published" className="flex items-center gap-3">
-        {showAll ? "All" : "My"} Courses ({shown.length})
-        <button
-          type="button"
-          id="wd-enrollments-toggle"
-          className="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white"
-          onClick={() => setShowAll(!showAll)}
-        >
-          {showAll ? "Show my courses" : "Show all courses"}
-        </button>
-      </h2>{" "}
+      <h2 id="wd-dashboard-published">Published Courses ({courses.length})</h2>
       <hr />
       <div
         id="wd-dashboard-courses"
         className="grid grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4"
       >
-        {shown.map((c) => (
+        {courses.map((c) => (
           <CourseCard
             key={c._id}
             course={c}
-            enrolled={myIds.has(c._id)}
-            onToggleEnroll={() => toggleEnroll(c._id, myIds.has(c._id))}
+            enrolledIds={enrolledIds}
+            onChange={reload}
             onEdit={() => setCourse(c)}
             onDelete={() => onDeleteCourse(c._id)}
           />
