@@ -1,4 +1,5 @@
 "use client";
+import { useAccountContext } from "@/app/(kambaz)/account/AccountContext";
 import * as client from "../../client";
 
 import { useParams } from "next/navigation";
@@ -10,6 +11,7 @@ import ModulesControls from "./ModulesControls";
 
 export default function Modules() {
   const { cid } = useParams();
+  const isFaculty = useAccountContext().currentUser?.role === "FACULTY";
   const setModules = useModulesStore((state) => state.setModules);
   const deleteModule = useModulesStore((state) => state.deleteModule);
   const { modules: allModules, editModule } = useModulesStore();
@@ -32,7 +34,7 @@ export default function Modules() {
 
   return (
     <div>
-      <ModulesControls />
+      {isFaculty && <ModulesControls />}
       <ul id="wd-modules" className="m-0 list-none p-0">
         {modules.map((module) => (
           <Module
@@ -41,6 +43,7 @@ export default function Modules() {
             deleteModule={onRemoveModule}
             editModule={editModule}
             updateModule={updateModule}
+            isFaculty={isFaculty}
           >
             {module.lessons?.map((lesson) => (
               <Lesson key={lesson._id} title={lesson.name} />

@@ -7,12 +7,14 @@ export default function Module({
   deleteModule,
   editModule,
   updateModule,
+  isFaculty,
   children,
 }: {
   module: CourseModule;
   deleteModule: (id: string) => void;
   editModule: (id: string) => void;
   updateModule: (m: CourseModule) => void;
+  isFaculty: boolean;
   children?: ReactNode;
 }) {
   return (
@@ -32,7 +34,7 @@ export default function Module({
         ) : (
           <span>{module.name}</span>
         )}
-        <ModuleControlButtons moduleId={module._id} />
+        {isFaculty && <ModuleControlButtons moduleId={module._id} />}
       </div>
       <ul className="wd-lessons m-0 list-none p-0">{children}</ul>
     </li>
