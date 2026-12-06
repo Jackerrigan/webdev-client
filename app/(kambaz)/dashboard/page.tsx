@@ -2,7 +2,11 @@
 
 import { useEffect, useState } from "react";
 import * as coursesClient from "../courses/client";
-import { type Course, emptyCourse } from "../store/coursesStore";
+import {
+  type Course,
+  emptyCourse,
+  useCoursesStore,
+} from "../store/coursesStore";
 import CourseCard from "./CourseCard";
 
 export default function Dashboard() {
@@ -12,6 +16,9 @@ export default function Dashboard() {
   const [showAll, setShowAll] = useState(false);
   const myIds = new Set(courses.map((c) => c._id));
   const shown = showAll ? allCourses : courses;
+  const addCourse = useCoursesStore((state) => state.addCourse);
+  const deleteCourse = useCoursesStore((state) => state.deleteCourse);
+  const updateCourse = useCoursesStore((state) => state.updateCourse);
 
   async function loadCourses() {
     try {
@@ -42,24 +49,20 @@ export default function Dashboard() {
     void loadCourses();
   }, []);
 
-  async function addCourse() {
-    try {
-      await coursesClient.createCourse(course);
-      await loadCourses();
-    } catch {
-      /* companion server may be down */
-    }
-  }
+  const onAddCourse = async () => {
+    const newCourse = await client.createCourse(course);
+    addCourse(newCourse);
+  };
 
-  async function updateCourse() {
-    await coursesClient.updateCourse(course);
-    await loadCourses();
-  }
+  const onUpdateCourse = async () => {
+    const saved = await coursesClient.updateCourse(course);
+    updateCourse(saved);
+  };
 
-  async function deleteCourse(courseId: string) {
+  const onDeleteCourse = async (courseId: string) => {
     await coursesClient.deleteCourse(courseId);
-    await loadCourses();
-  }
+    deleteCourse(courseId);
+  };
 
   return (
     <div id="wd-dashboard">
@@ -79,7 +82,7 @@ export default function Dashboard() {
           type="button"
           className="rounded bg-yellow-400 px-3 py-1.5 text-sm font-medium"
           id="wd-update-course-click"
-          onClick={updateCourse}
+          onClick={onUpdateCourse}
         >
           Update
         </button>
@@ -121,7 +124,7 @@ export default function Dashboard() {
             enrolled={myIds.has(c._id)}
             onToggleEnroll={() => toggleEnroll(c._id, myIds.has(c._id))}
             onEdit={() => setCourse(c)}
-            onDelete={() => deleteCourse(c._id)}
+            onDelete={() => onDeleteCourse(c._id)}
           />
         ))}
       </div>
