@@ -20,7 +20,7 @@ export default function Dashboard() {
   const reload = async () => {
     setCourses(await client.fetchAllCourses());
     const mine = await client.findMyCourses();
-    setEnrolledIds(mine.map((item) => item._id));
+    setEnrolledIds(mine.map((item: { _id: string }) => item._id));
   };
 
   useEffect(() => {
